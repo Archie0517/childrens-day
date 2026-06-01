@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>🎈 六一快乐 · 大孩子的儿童节</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a1a;color:#fff;font-family:'Microsoft YaHei','PingFang SC',sans-serif;overflow-x:hidden;scroll-behavior:smooth}
+/* ---- 开场动画 ---- */
+#intro{position:fixed;top:0;left:0;width:100vw;height:100vh;background:linear-gradient(135deg,#0a0a1a,#1a1040,#0d1b3e);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s,transform 0.8s}
+#intro.hide{opacity:0;transform:scale(1.1);pointer-events:none}
+#intro h1{font-family:'ZCOOL KuaiLe','Microsoft YaHei',cursive;font-size:clamp(40px,8vw,80px);background:linear-gradient(90deg,#FF6B9D,#FFD700,#4FC3F7,#7CFF6B,#FF6B9D);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:rainbow 3s linear infinite;margin-bottom:16px}
+@keyframes rainbow{to{background-position:-300% 0}}
+#intro p{font-size:clamp(14px,2vw,20px);color:rgba(255,255,255,0.7);margin-bottom:30px}
+#intro button{padding:14px 40px;border:none;border-radius:50px;font-size:18px;font-weight:bold;cursor:pointer;color:#fff;background:linear-gradient(135deg,#FF6B9D,#FF9800);letter-spacing:3px;animation:btnBounce 2s ease-in-out infinite;transition:transform 0.2s}
+#intro button:hover{transform:scale(1.08)}@keyframes btnBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ---- 漂浮糖果 ---- */
+.candy{position:fixed;pointer-events:none;z-index:0;font-size:28px;animation:float linear infinite;opacity:0.45}@keyframes float{0%{transform:translate(0,0) rotate(0deg);opacity:0}10%{opacity:0.5}90%{opacity:0.5}100%{transform:translate(100vw,0) rotate(360deg);opacity:0}}
+
+/* ---- 主内容 ---- */
+section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center}
+section h2{font-family:'ZCOOL KuaiLe','Microsoft YaHei',cursive;font-size:clamp(28px,5vw,48px);margin-bottom:20px}
+
+/* ---- 板块1：回忆杀 ---- */
+#memory{background:linear-gradient(180deg,transparent,rgba(255,107,157,0.08),transparent)}#memory h2{color:#FF6B9D}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;max-width:900px;width:100%;margin-top:20px}
+.card{background:rgba(255,255,255,0.06);border-radius:20px;padding:24px 16px;border:1px solid rgba(255,255,255,0.1);transition:transform 0.3s,box-shadow 0.3s;backdrop-filter:blur(10px)}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(255,107,157,0.2)}
+.card .emoji{font-size:44px;margin-bottom:10px}
+.card h4{color:#FFD700;margin-bottom:6px;font-size:16px}
+.card p{color:rgba(255,255,255,0.6);font-size:13px;line-height:1.6}
+
+/* ---- 板块2：童年BGM ---- */
+#music{background:linear-gradient(180deg,transparent,rgba(255,215,0,0.06),transparent)}#music h2{color:#FFD700}
+.player{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:700px;margin-top:16px}
+.chip{background:rgba(255,255,255,0.08);border-radius:50px;padding:10px 24px;cursor:pointer;border:2px solid rgba(255,255,255,0.15);transition:all 0.3s;font-size:15px;color:rgba(255,255,255,0.8);user-select:none}
+.chip:hover{border-color:#FFD700;color:#FFD700;background:rgba(255,215,0,0.1)}.chip.play{border-color:#4FC3F7;color:#4FC3F7;animation:chipGlow 1s ease-in-out infinite}@keyframes chipGlow{0%,100%{box-shadow:0 0 8px rgba(79,195,247,0.3)}50%{box-shadow:0 0 20px rgba(79,195,247,0.6)}}
+
+/* ---- 板块3：致长大后的我们 ---- */
+#letter{background:linear-gradient(180deg,transparent,rgba(79,195,247,0.06),transparent)}#letter h2{color:#4FC3F7}
+.letter-card{max-width:650px;background:rgba(255,255,255,0.05);border-radius:24px;padding:36px 30px;border:1px solid rgba(255,255,255,0.1);line-height:2;text-align:left;font-size:15px;color:rgba(255,255,255,0.75)}
+.letter-card span{color:#FFD700;font-weight:bold}
+.letter-card .sign{text-align:right;margin-top:20px;color:rgba(255,255,255,0.4);font-size:13px}
+
+/* ---- 板块4：生成你的儿童节卡片 ---- */
+#create{background:linear-gradient(180deg,transparent,rgba(124,255,107,0.06),transparent)}#create h2{color:#7CFF6B}
+.badge{display:inline-block;background:linear-gradient(135deg,#FF6B9D,#FF9800);color:#fff;padding:8px 24px;border-radius:50px;font-weight:bold;font-size:14px;margin:8px 4px;cursor:pointer;transition:transform 0.2s}
+.badge:hover{transform:scale(1.06)}
+#result{min-height:80px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:16px;max-width:600px;font-size:20px;line-height:1.8;color:#FFD700}
+
+/* ---- 底部 ---- */
+footer{padding:30px;text-align:center;color:rgba(255,255,255,0.25);font-size:12px;position:relative;z-index:1}
+footer a{color:rgba(255,255,255,0.4);text-decoration:none}
+
+/* ---- 粒子 ---- */
+#particles{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
+
+/* ---- 响应式 ---- */
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:16px 10px}.letter-card{padding:24px 16px}}
+</style>
+</head>
+<body>
+<!-- 开场 -->
+<div id="intro">
+  <h1>🎈 六一快乐 🎈</h1>
+  <p>致每一个 — 心里还住着小孩的大人</p>
+  <button onclick="enter()">🎁 打开童年时光机</button>
+</div>
+
+<!-- 粒子画布 -->
+<canvas id="particles"></canvas>
+
+<!-- 主内容 -->
+<section id="memory">
+  <h2>📺 我们的童年存档</h2>
+  <div class="grid">
+    <div class="card"><div class="emoji">🧃</div><h4>AD钙奶</h4><p>小时候觉得这是世界上最好喝的东西。</p></div>
+    <div class="card"><div class="emoji">🎮</div><h4>小霸王</h4><p>魂斗罗30条命，打不过就叫哥。</p></div>
+    <div class="card"><div class="emoji">📺</div><h4>大风车</h4><p>"大风车吱呀吱哟哟地转……"</p></div>
+    <div class="card"><div class="emoji">🧸</div><h4>干脆面卡片</h4><p>集齐108张召唤神龙，毕业还没齐。</p></div>
+    <div class="card"><div class="emoji">🖍️</div><h4>蜡笔涂鸦</h4><p>墙上画太阳被追着打，但下次还敢。</p></div>
+    <div class="card"><div class="emoji">🍭</div><h4>大白兔</h4><p>奶糖含到化都不舍得嚼。</p></div>
+    <div class="card"><div class="emoji">🎒</div><h4>放学路</h4><p>5毛辣条、弹珠、拍卡片、不回家。</p></div>
+    <div class="card"><div class="emoji">🌠</div><h4>深夜动画</h4><p>偷偷看柯南，片头曲一响就缩被子里。</p></div>
+  </div>
+</section>
+
+<section id="music">
+  <h2>🎵 刻在DNA里的旋律</h2>
+  <p style="color:rgba(255,255,255,0.5);margin-bottom:8px">点击唤醒你的童年BGM</p>
+  <div class="player" id="playerBox"></div>
+  <p style="color:rgba(255,255,255,0.35);margin-top:14px;font-size:12px">♪ 每个音符都是一个下午的蝉鸣</p>
+</section>
+
+<section id="letter">
+  <h2>✉️ 致长大后的我们</h2>
+  <div class="letter-card">
+    <p>嘿，<span>正在读这段话的你</span>——</p>
+    <p style="margin-top:12px">我知道，你已经很久没有过儿童节了。<br>你要写论文，赶ddl，做pre，刷绩点，找实习。<br>你学会了在图书馆通宵，学会了说"我没事"，学会了把情绪调成静音。</p>
+    <p style="margin-top:12px">但是——<br>那个为了集卡片每天买干脆面的小孩，<br>那个放学后在小卖部门口蹲到天黑的小孩，<br>那个相信奥特曼真的存在的笨蛋，<br>他/她还在。<span>就在你心里，从来没有离开过。</span></p>
+    <p style="margin-top:12px">今天，允许自己当一天小孩。<br>吃一根冰淇淋不用想卡路里。<br>看一集小时候的动画片。<br>给最好的朋友发一条微信："六一快乐！"</p>
+    <p class="sign">— 你的童年发来贺电<br>2026.06.01</p>
+  </div>
+</section>
+
+<section id="create">
+  <h2>🎨 生成你的儿童节人设</h2>
+  <p style="color:rgba(255,255,255,0.5);margin-bottom:16px">选一个你小时候最爱的</p>
+  <div>
+    <span class="badge" onclick="createCard('辣条')">🌶️ 辣条王者</span>
+    <span class="badge" onclick="createCard('冰淇淋')">🍦 冰淇淋</span>
+    <span class="badge" onclick="createCard('动画片')">📺 动画片</span>
+    <span class="badge" onclick="createCard('游戏机')">🎮 游戏机</span>
+    <span class="badge" onclick="createCard('干脆面')">🍜 干脆面</span>
+    <span class="badge" onclick="createCard('大白兔')">🐰 大白兔</span>
+    <span class="badge" onclick="createCard('弹珠')">💎 弹珠</span>
+    <span class="badge" onclick="createCard('贴纸')">⭐ 贴纸</span>
+  </div>
+  <div id="result"></div>
+</section>
+
+<footer>
+  <p>🐣 不管几岁，快乐万岁 · 2026.06.01</p>
+</footer>
+
+<script>
+// ==================== 开场动画 ====================
+function enter(){document.getElementById('intro').classList.add('hide')}
+
+// ==================== 漂浮糖果 ====================
+const candies=['🍬','🍭','🍫','🍪','🍩','🧁','🍰','🎂','🍦','🍨','🍧','🍡','🍢','🍿','🧃','🥤','🎈','🎀','🌟','💫','🧸','🎪','🎠','🎡','🦄','🌈','🍼','🍯','🧩','🎯'];
+function spawnCandy(){
+  let el=document.createElement('div');el.className='candy';el.textContent=candies[Math.floor(Math.random()*candies.length)];
+  el.style.left=Math.random()*100+'vw';el.style.top=Math.random()*100+'vh';
+  el.style.animationDuration=(8+Math.random()*18)+'s';el.style.animationDelay=Math.random()*5+'s';
+  el.style.fontSize=(18+Math.random()*20)+'px';document.body.appendChild(el);
+  setTimeout(()=>el.remove(),25000);
+}
+for(let i=0;i<30;i++)spawnCandy();setInterval(spawnCandy,2000);
+
+// ==================== 粒子背景 ====================
+const pc=document.getElementById('particles'),pctx=pc.getContext('2d');
+let pts=[];function resizePC(){pc.width=window.innerWidth;pc.height=window.innerHeight}
+resizePC();window.addEventListener('resize',resizePC);
+for(let i=0;i<80;i++)pts.push({x:Math.random()*pc.width,y:Math.random()*pc.height,s:1+Math.random()*3,vx:(Math.random()-0.5)*0.8,vy:-0.3-Math.random()*0.8,c:`hsl(${30+Math.random()*60},80%,${60+Math.random()*30}%)`});
+function animPC(){
+  pctx.clearRect(0,0,pc.width,pc.height);
+  pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.y<-20){p.y=pc.height+20;p.x=Math.random()*pc.width}pctx.fillStyle=p.c;pctx.globalAlpha=0.5;pctx.beginPath();pctx.arc(p.x,p.y,p.s,0,Math.PI*2);pctx.fill()});pctx.globalAlpha=1;requestAnimationFrame(animPC)}
+animPC();
+
+// ==================== 童年BGM（Web Audio API合成） ====================
+const tunes=[
+  {name:'🎵 大风车',notes:[523,659,784,784,880,784,659,523,587,659,523,440],dur:[0.2,0.2,0.2,0.15,0.3,0.2,0.2,0.15,0.3,0.25,0.25,0.5]},
+  {name:'🌟 黑猫警长',notes:[784,784,784,784,659,784,880,659,523,587,523,440],dur:[0.15,0.15,0.15,0.15,0.3,0.3,0.2,0.3,0.25,0.25,0.3,0.5]},
+  {name:'🐒 西游记片头',notes:[659,659,659,523,659,784,1047,880,784,659,587,523],dur:[0.15,0.15,0.15,0.15,0.2,0.2,0.3,0.2,0.2,0.2,0.25,0.4]},
+  {name:'🌻 葫芦娃',notes:[523,659,784,1047,880,784,659,523,440,523,659,784],dur:[0.2,0.2,0.2,0.3,0.15,0.15,0.2,0.2,0.2,0.2,0.2,0.35]},
+  {name:'🎠 舒克贝塔',notes:[440,523,587,659,784,784,784,659,587,523,440,392],dur:[0.2,0.2,0.2,0.2,0.15,0.15,0.25,0.2,0.2,0.25,0.25,0.4]},
+  {name:'🍭 蓝精灵',notes:[784,784,659,659,523,587,523,784,659,587,523,440],dur:[0.2,0.15,0.2,0.15,0.2,0.25,0.2,0.2,0.15,0.2,0.25,0.4]},
+  {name:'🎪 哆啦A梦',notes:[784,880,784,659,523,587,659,523,659,784,880,1047],dur:[0.15,0.3,0.15,0.3,0.2,0.25,0.2,0.2,0.15,0.15,0.3,0.4]},
+  {name:'✨ 大头儿子',notes:[523,523,659,784,784,659,784,880,784,659,523,440],dur:[0.2,0.15,0.2,0.2,0.15,0.2,0.2,0.2,0.2,0.25,0.25,0.4]},
+];
+let actx=null,currentChip=null;
+function initAudio(){if(!actx)try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+function playTune(tune,chipEl){
+  initAudio();if(!actx)return;
+  if(currentChip){currentChip.classList.remove('play');if(currentChip===chipEl){currentChip=null;return}}
+  chipEl.classList.add('play');currentChip=chipEl;
+  let t=actx.currentTime;tune.notes.forEach((f,i)=>{let o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0.15,t);g.gain.exponentialRampToValueAtTime(0.001,t+tune.dur[i]);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+tune.dur[i]);t+=tune.dur[i]});
+  setTimeout(()=>{chipEl.classList.remove('play');if(currentChip===chipEl)currentChip=null},tune.dur.reduce((a,b)=>a+b,0)*1000+200);
+}
+const playerBox=document.getElementById('playerBox');
+tunes.forEach(t=>{let el=document.createElement('div');el.className='chip';el.textContent=t.name;el.addEventListener('click',()=>playTune(t,el));playerBox.appendChild(el)});
+
+// ==================== 卡片生成 ====================
+function createCard(item){
+  let lines=[
+    ['辣条','🌶️','小时候敢徒手吃三包魔鬼辣条的人，现在吃微辣都要犹豫。但那股狠劲儿还在——只不过换成了在群里说"这个bug我来"。'],
+    ['冰淇淋','🍦','五毛一根的老冰棍，吃到最后棍子上刻着"再来一根"。虽然现在喝奶茶要三四十，但最甜的永远是化了之后滴到手上的那口。'],
+    ['动画片','📺','小时候觉得长大就能每天看动画片，结果现在连倍速刷剧都觉得浪费时间。但片头曲一响，你还是会跟着哼。'],
+    ['游戏机','🎮','当年偷摸打小霸王被骂，现在光明正大打游戏被叫做"电子竞技"。时代变了，但一听到"上上下下左右左右BABA"你还是会笑。'],
+    ['干脆面','🍜','为了集卡片一天吃五包，现在看到干脆面还是忍不住想拆——万一呢？万一这张卡就是我缺的那张？'],
+    ['大白兔','🐰','奶糖含到化、糖纸夹在书里当书签。现在喝咖啡不放糖，但抽屉里总藏着一颗大白兔。'],
+    ['弹珠','💎','裤兜里叮叮当当的弹珠，上课一动就暴露。现在的手机静音模式，大概就是那时候学会的。'],
+    ['贴纸','⭐','文具盒贴满了，书上贴满了，甚至脸上也贴过。后来贴纸变成了PPT模板和贴图，但贴在工位上的那张猫猫贴纸，同事说"你这好幼稚"，你说"嗯"。'],
+  ];
+  let found=lines.find(l=>l[0]===item)||lines[0];
+  let avatar=['🦸‍♂️','🧚','🦹','🧙','🦄','🤴','👸','🐲','🦊','🐱','🐻','🐼'][Math.floor(Math.random()*12)];
+  let title=['永远的小朋友','过期儿童','长不大的小孩','童心守护者','人类幼崽(加强版)','三年级一班永久成员'][Math.floor(Math.random()*6)];
+  document.getElementById('result').innerHTML=`<div style="font-size:60px;animation:bounce 0.6s">${avatar}</div><div style="font-size:22px;color:#fff;font-weight:bold">「${title}」</div><div style="max-width:450px;color:rgba(255,255,255,0.65);line-height:1.8;margin-top:6px">${found[2]}</div>`;
+}
+
+// ==================== 滚动动画 ====================
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}})},{threshold:0.15});
+document.querySelectorAll('.card,.letter-card,.chip,.badge').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(30px)';el.style.transition='all 0.6s cubic-bezier(.34,1.56,.64,1)';observer.observe(el)});
+setTimeout(()=>document.querySelectorAll('.card,.letter-card,.chip,.badge').forEach(el=>{el.style.opacity='1';el.style.transform='translateY(0)'}),1500);
+</script>
+</body>
+</html>
